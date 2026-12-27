@@ -5,3 +5,5 @@ ucimlrepo
 openai
 streamlit
 pytest
+
+sqlalchemy<2.1

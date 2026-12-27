@@ -3,7 +3,7 @@ from openai import OpenAI
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-client = OpenAI(base_url=os.environ["LLM_BASE_URL"], api_key=os.environ["LLM_API_KEY"])
+client = OpenAI(base_url=os.environ["LLM_BASE_URL"], api_key=os.environ["LLM_API_KEY"], timeout=60, max_retries=5)
 model = mlflow.sklearn.load_model("models:/credit_default@champion")
 chunks = [c for c in open("policies/credit_policy.md").read().split("## ") if c.strip()]
 vec = TfidfVectorizer().fit(chunks)
