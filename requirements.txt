@@ -1,0 +1,7 @@
+mlflow==2.22.0
+pandas
+scikit-learn
+ucimlrepo
+openai
+streamlit
+pytest
