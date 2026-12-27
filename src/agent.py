@@ -32,7 +32,7 @@ six = {"type": "array", "items": {"type": "number"}, "description": "6 months, n
 TOOLS = [
     tool("search_policy", "Look up company credit policy", {"query": {"type": "string"}}),
     tool("predict_default", "Predict default probability",
-         {"limit_bal": {"type": "number"}, "status": six, "bill": six, "paid": six}),
+         {"limit_bal": {"type": "number"}, "status": {**six, "description": "6 months, newest first. -2 no card use, -1 paid in full, 0 paid at least the minimum, 1 or more is months late. 1 does NOT mean paid on time."}, "bill": six, "paid": six}),
 ]
 FUNCS = {"search_policy": search_policy, "predict_default": predict_default}
 
