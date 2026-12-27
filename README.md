@@ -18,7 +18,15 @@ UCI Default of Credit Card Clients (I-Cheng Yeh), CC BY 4.0.
 https://doi.org/10.24432/C55S3H
 
 ## Results
-To be added after the first run.
+| Model | Validation PR-AUC | Validation ROC-AUC |
+| --- | --- | --- |
+| Random forest (champion) | 0.544 | 0.767 |
+| Gradient boosting | 0.544 | 0.769 |
+| Logistic regression | 0.518 | 0.717 |
+
+Random forest on the test set: PR-AUC 0.535, ROC-AUC 0.773. Random guessing would give a PR-AUC of about 0.22.
+
+The app uses Groq (`openai/gpt-oss-20b`). The AI's written explanations can contain mistakes, so a person should check them.
 
 ## Security
 See `docs/security.md`.
